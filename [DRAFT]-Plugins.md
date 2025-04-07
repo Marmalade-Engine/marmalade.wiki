@@ -6,6 +6,13 @@ forward declaration in plugin.h.
 This means it only has to be imported if that API is needed. Each API should also include an init() function for setting
 the function registry.
 
+There are two types of structures: Engine-provided and Plugin-provided.
+
+- Engine-Provided: Function pointers are set by the engine and called by the plugin. e.g. EngineAPI, Function Registries
+- Plugin-Provided: Function pointers are set by the plugin and called by the engine, e.g. FileRegistration
+
+These are tagged with the ENGINE_PROVIDED and PLUGIN_PROVIDED macros respectively.
+
 ## Initialisation
 
 ```c
