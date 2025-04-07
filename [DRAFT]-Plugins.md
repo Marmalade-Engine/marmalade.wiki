@@ -50,6 +50,12 @@ obtained at run-time.
 Each API structure usually has its own function pointer registry, meaning they only have to be included if the API is
 used by the plugin.
 
+Function registries are typically used by internal functions, such as default implementations. In the example below, the
+registry is used to provide the MatchByExtension and DefaultRename functions. MatchByExtension is used by the
+MATCH_BY_EXTENSION helper macro, and isn't designed to be called directly by the user.
+
+Other functions APIs provide are usually in the top-level API structure.
+
 ```c
 struct ProjectBrowserFunctionRegistry {
     int (*MatchByExtension)(void *args);
@@ -125,3 +131,14 @@ struct ProjectBrowserFunctionRegistry* Marmalade::ProjectBrowserApiImpl::GetRegi
 ```
 
 </details>
+
+## APIs
+
+- [ProjectBrowser]([DRAFT]-Project-Browser)
+- [Communication]([DRAFT]-Communication-API)
+- Preferences
+- ProjectManagement
+- GraphicsLibrary
+- AudioLibrary
+- FileManagement
+- Licensing
