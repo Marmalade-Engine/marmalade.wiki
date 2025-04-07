@@ -141,4 +141,4 @@ struct ProjectBrowserFunctionRegistry* Marmalade::ProjectBrowserApiImpl::GetRegi
 - GraphicsLibrary
 - AudioLibrary
 - FileManagement
-- Licensing
+- [Licensing]([DRAFT]-Licensing)

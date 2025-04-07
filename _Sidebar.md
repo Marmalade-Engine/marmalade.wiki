@@ -10,5 +10,6 @@
 # API
 
 - [[DRAFT] Plugin API]([DRAFT]-Plugins)
+- [[DRAFT] Plugin Signing]([DRAFT]-Plugin-Signing)
 - [[DRAFT] Project Browser]([DRAFT]-Project-Browser)
 - [[DRAFT] Communication API]([DRAFT]-Communication-API)
