@@ -5,4 +5,5 @@
 
 # API
 
+- [[DRAFT] Plugin API]([DRAFT]-Plugins)
 - [[DRAFT] Project Browser]([DRAFT]-Project-Browser)
