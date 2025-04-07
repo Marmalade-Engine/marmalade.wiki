@@ -13,7 +13,7 @@ struct EngineAPI {
     int (*GetVersion)();
     struct Logger (*GetLogger)();
     
-    struct ProjectBrowserAPI projectBrowserApi;
+    struct ProjectBrowserAPI *ProjectBrowserApi;
     // Other API structures...
 };
 
@@ -28,9 +28,9 @@ Inside plugin:
 
 PLUGIN_EXPORT void PluginMain(struct EngineAPI engineApi) {
     // Plugin code here
-    struct ProjectBrowserAPI projectBrowserApi = engineApi.projectBrowserApi;
-    projectBrowserApi.init();
-    projectBrowserApi.registerFileType(...);
+    struct ProjectBrowserAPI projectBrowserApi = engineApi.ProjectBrowserApi;
+    projectBrowserApi.Init();
+    projectBrowserApi.RegisterFileType(...);
     // Other API stuff
 }
 ```
@@ -44,11 +44,14 @@ Each API structure usually has its own function pointer registry, meaning they o
 used by the plugin.
 
 ```c
-typedef struct ProjectBrowserFunctionRegistry {
-    bool (*match_by_extension)(void *args);
-    bool (*default_rename)(void *item);
+struct ProjectBrowserFunctionRegistry {
+    int (*MatchByExtension)(void *args);
+    int (*DefaultRename)(void *item);
     // ... other project browser functions
-} EngineFunctionRegistry;
+};
 
-extern ProjectBrowserFunctionRegistry *project_browser_funcs;
+struct ProjectBrowserAPI {
+    void (*Init)();
+    struct ProjectBrowserFunctionRegistry*(*GetRegistry)();
+};
 ```
