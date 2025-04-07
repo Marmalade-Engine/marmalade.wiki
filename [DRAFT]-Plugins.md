@@ -55,3 +55,66 @@ struct ProjectBrowserAPI {
     struct ProjectBrowserFunctionRegistry*(*GetRegistry)();
 };
 ```
+
+<details>
+
+<summary>How this works internally</summary>
+
+## Internals
+
+Every API structure has an Impl class:
+
+```c++
+class EngineApiImpl {
+    public:
+        static int GetVersion();
+        static void Print(char *str);
+    };
+
+    class ProjectBrowserApiImpl {
+    public:
+        static void Init();
+        static struct ProjectBrowserFunctionRegistry *GetRegistry();
+
+        static int MatchByExtension(void *args);
+        static int DefaultRename(void *item);
+    };
+```
+
+These function pointers are set by the engine:
+
+```c++
+void setup() {
+    EngineAPI api{};
+    api.GetVersion = &EngineApiImpl::GetVersion;
+
+    static auto projectBrowserApi = ProjectBrowserAPI{
+            .Init = &ProjectBrowserApiImpl::Init,
+            .GetRegistry = &ProjectBrowserApiImpl::GetRegistry};
+    api.ProjectBrowserApi = &projectBrowserApi;
+}
+
+int Marmalade::ProjectBrowserApiImpl::MatchByExtension(void* args) {
+    LOG_INFO("MatchByExtension");
+    return false;
+}
+
+int Marmalade::ProjectBrowserApiImpl::DefaultRename(void* item) {
+    LOG_INFO("DefaultRename");
+    return false;
+}
+
+void Marmalade::ProjectBrowserApiImpl::Init() {
+    LOG_INFO("Project browser init");
+}
+
+struct ProjectBrowserFunctionRegistry* Marmalade::ProjectBrowserApiImpl::GetRegistry() {
+    static auto funcs = ProjectBrowserFunctionRegistry{
+            .MatchByExtension = &ProjectBrowserApiImpl::MatchByExtension,
+            .DefaultRename = &ProjectBrowserApiImpl::DefaultRename
+    };
+    return &funcs;
+}
+```
+
+</details>
